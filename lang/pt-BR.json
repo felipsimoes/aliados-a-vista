@@ -1,0 +1,22 @@
+{
+  "PF2EStatusAliados": {
+    "Stamina": "Vigor",
+    "Unknown": "Desconhecido",
+    "Initial": {
+      "fortitude": "F",
+      "reflex": "R",
+      "will": "V"
+    },
+    "Settings": {
+      "TriggerName": "Quando mostrar o status",
+      "TriggerHint": "Passar o mouse mostra o status em volta do token. Clicar mostra também as condições e deixa tudo fixo até você clicar de novo no token ou em um espaço vazio do mapa.",
+      "TriggerBoth": "Ao passar o mouse ou clicar",
+      "TriggerHover": "Só ao passar o mouse",
+      "TriggerClick": "Só ao clicar",
+      "DelayName": "Espera ao passar o mouse (milissegundos)",
+      "DelayHint": "Tempo com o mouse parado sobre o token até o status aparecer.",
+      "NpcAlliesName": "Jogadores veem o status de NPCs aliados",
+      "NpcAlliesHint": "Vale para NPCs cuja aliança é a do grupo. Desligado, os jogadores veem só personagens, familiares e o que pertence a algum jogador. Inimigos nunca aparecem para jogadores."
+    }
+  }
+}

@@ -1,0 +1,152 @@
+/* Colors are fixed on purpose, so the status reads the same in Foundry's light and dark themes. */
+#pf2e-status-aliados {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-index-window, 100) - 1);
+  overflow: hidden;
+  color: #f5efe4;
+  font-size: 13px;
+  line-height: 20px;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+#pf2e-status-aliados .psa-group {
+  position: absolute;
+}
+
+#pf2e-status-aliados .psa-piece {
+  box-sizing: border-box;
+  border: 1px solid #5c5347;
+  border-radius: 4px;
+  background: #211e1b;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+}
+
+#pf2e-status-aliados.psa-pinned .psa-piece {
+  border-color: #d9b36a;
+}
+
+#pf2e-status-aliados i {
+  flex: none;
+  color: #c9bfae;
+  font-size: 12px;
+}
+
+#pf2e-status-aliados .psa-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 200px;
+  padding: 0 9px;
+  font-weight: 700;
+}
+
+#pf2e-status-aliados .psa-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#pf2e-status-aliados .psa-name i {
+  color: #d9b36a;
+}
+
+#pf2e-status-aliados .psa-side,
+#pf2e-status-aliados .psa-south {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#pf2e-status-aliados .psa-defense {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 52px;
+  padding: 0 6px;
+}
+
+#pf2e-status-aliados .psa-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#pf2e-status-aliados .psa-defense .psa-value {
+  font-size: 14px;
+}
+
+#pf2e-status-aliados .psa-bar {
+  position: relative;
+  height: 20px;
+  overflow: hidden;
+  background: #453e36;
+}
+
+#pf2e-status-aliados .psa-fill {
+  height: 100%;
+  background: #3f7d43;
+}
+
+#pf2e-status-aliados [data-state="hurt"] .psa-fill {
+  background: #8a5f12;
+}
+
+#pf2e-status-aliados [data-state="critical"] .psa-fill {
+  background: #b03a32;
+}
+
+#pf2e-status-aliados .psa-stamina .psa-fill {
+  background: #2f6a9c;
+}
+
+#pf2e-status-aliados .psa-numbers {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#pf2e-status-aliados .psa-saves {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+#pf2e-status-aliados .psa-save {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+#pf2e-status-aliados .psa-label {
+  color: #c9bfae;
+  font-size: 11px;
+}
+
+/* Conditions may be wider than the bar: they spread to both sides of it. */
+#pf2e-status-aliados .psa-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: center;
+  justify-content: center;
+  gap: 3px;
+  width: max-content;
+  max-width: 184px;
+  margin-top: 1px;
+}
+
+#pf2e-status-aliados .psa-condition {
+  padding: 0 7px;
+  border-radius: 4px;
+  background: #5a2f2a;
+  color: #ffd9d3;
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}

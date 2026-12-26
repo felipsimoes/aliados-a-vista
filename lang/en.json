@@ -1,0 +1,22 @@
+{
+  "PF2EStatusAliados": {
+    "Stamina": "Stamina",
+    "Unknown": "Unknown",
+    "Initial": {
+      "fortitude": "F",
+      "reflex": "R",
+      "will": "W"
+    },
+    "Settings": {
+      "TriggerName": "When to show the status",
+      "TriggerHint": "Hovering shows the status around the token. Clicking also shows conditions and keeps it open until you click the token again or an empty spot on the map.",
+      "TriggerBoth": "On hover or click",
+      "TriggerHover": "On hover only",
+      "TriggerClick": "On click only",
+      "DelayName": "Hover delay (milliseconds)",
+      "DelayHint": "How long the mouse must rest on a token before the status appears.",
+      "NpcAlliesName": "Players see the status of allied NPCs",
+      "NpcAlliesHint": "Applies to NPCs whose alliance is the party's. When off, players only see characters, familiars and anything owned by a player. Enemies are never shown to players."
+    }
+  }
+}
