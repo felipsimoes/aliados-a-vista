@@ -1,5 +1,6 @@
 import { canSeeStatus } from "./data.mjs";
 import { keepNativeHidden } from "./native.mjs";
+import { isMap, spotInTable } from "./place.mjs";
 import { TokenStatus } from "./status.mjs";
 
 const ID = "pf2e-status-aliados";
@@ -12,7 +13,10 @@ let pinned = null;
 let hoverTimer = null;
 let press = null;
 let dragging = false;
-let view = null;
+let listening = false;
+/** The token whose status is on screen, and where the Mesa 3D was showing it. */
+let shown = null;
+let spot = null;
 let frame = null;
 
 const setting = (key) => game.settings.get(ID, key);
@@ -27,6 +31,8 @@ function refresh() {
   if (pinned && (pinned.destroyed || !allowed(pinned))) pinned = null;
   if (hovered?.destroyed) hovered = null;
   const token = dragging ? null : [hovered, pinned].find(isShowable);
+  shown = token ?? null;
+  spot = shown && spotInTable(shown);
   if (token) status.render(token, { pinned: token === pinned });
   else status.hide();
 }
@@ -41,7 +47,7 @@ function queueRefresh() {
 
 function clearAll() {
   clearTimeout(hoverTimer);
-  hovered = waiting = pinned = press = null;
+  hovered = waiting = pinned = press = shown = null;
   dragging = false;
   status.hide();
 }
@@ -68,10 +74,10 @@ function onHover(token, isHovered) {
 
 /*
  * Foundry only reports clicks on tokens the user can control, so a player clicking an ally
- * triggers no hook. Clicks are read from the canvas element instead, without interfering with it.
+ * triggers no hook. Clicks are read from the window instead, without interfering with the map.
  */
 function onPointerDown(event) {
-  press = event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
+  press = event.button === 0 && isMap(event.target) ? { x: event.clientX, y: event.clientY } : null;
 }
 
 function onPointerMove(event) {
@@ -83,7 +89,7 @@ function onPointerMove(event) {
 
 function onPointerUp(event) {
   if (event.button !== 0) return;
-  const wasClick = press && !dragging && event.target === view;
+  const wasClick = press && !dragging && isMap(event.target);
   press = null;
   if (dragging) {
     dragging = false;
@@ -131,11 +137,11 @@ Hooks.once("init", () => {
 });
 
 Hooks.on("canvasReady", () => {
-  if (view === canvas.app.view) return;
-  view = canvas.app.view;
-  view.addEventListener("pointerdown", onPointerDown, { capture: true });
-  view.addEventListener("pointermove", onPointerMove, { capture: true });
+  if (listening) return;
+  listening = true;
   // On window, so that a drag released over a sidebar still ends.
+  window.addEventListener("pointerdown", onPointerDown, { capture: true });
+  window.addEventListener("pointermove", onPointerMove, { capture: true });
   window.addEventListener("pointerup", onPointerUp, { capture: true });
 });
 Hooks.on("canvasTearDown", clearAll);
@@ -147,6 +153,10 @@ const refreshIfOpen = () => {
 for (const hook of ["canvasPan", "sightRefresh", "updateActor", "updateToken", "createItem", "updateItem", "deleteItem", "renderTokenHUD", "closeTokenHUD"]) {
   Hooks.on(hook, refreshIfOpen);
 }
+// The Mesa 3D draws many times without anything moving, so only a new place counts.
+Hooks.on("mesa3dDraw", () => {
+  if (shown && !shown.destroyed && spotInTable(shown) !== spot) queueRefresh();
+});
 Hooks.on("refreshToken", (token) => {
   keepNativeHidden(token);
   // A neighbor that moves may also change which side is free.

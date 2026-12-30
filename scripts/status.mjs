@@ -1,6 +1,7 @@
 import { canSeeConditions, readConditions, readStatus } from "./data.mjs";
 import { arrange } from "./layout.mjs";
-import { hideNative, restoreNative, topOfToken } from "./native.mjs";
+import { hideNative, restoreNative } from "./native.mjs";
+import { rectOf, topOf } from "./place.mjs";
 
 const MIN_BAR = 124;
 const MAX_BAR = 320;
@@ -45,12 +46,6 @@ const defense = (iconName, value) => box("psa-piece psa-defense", [icon(iconName
 const saveStat = ({ slug, mod }) =>
   box("psa-save", [el("span", "psa-label", t(`Initial.${slug}`)), el("span", "psa-value", signed(mod))]);
 
-function screenRect({ x, y, width, height }) {
-  const start = canvas.clientCoordinatesFromCanvas({ x, y });
-  const end = canvas.clientCoordinatesFromCanvas({ x: x + width, y: y + height });
-  return { left: start.x, top: start.y, right: end.x, bottom: end.y };
-}
-
 /** The status drawn around a token: name above, AC and Perception beside, hit points and saves below. */
 export class TokenStatus {
   #element = null;
@@ -74,7 +69,7 @@ export class TokenStatus {
     if (ac !== null) side.append(defense("fa-shield", String(ac)));
     if (perception !== null) side.append(defense("fa-eye", signed(perception)));
 
-    const rect = screenRect(token.bounds);
+    const rect = rectOf(token);
     const south = el("div", "psa-group psa-south");
     south.style.width = `${Math.round(Math.clamp(rect.right - rect.left, MIN_BAR, MAX_BAR))}px`;
     if (hp) south.append(pool("hp", hp));
@@ -90,10 +85,10 @@ export class TokenStatus {
     const size = (node) => ({ w: node.offsetWidth, h: node.offsetHeight });
     const places = arrange({
       token: rect,
-      top: topOfToken(token, rect.top),
+      top: topOf(token, rect),
       others: canvas.tokens.placeables
         .filter((other) => other !== token && other.visible)
-        .map((other) => screenRect(other.bounds)),
+        .map(rectOf),
       name: size(name),
       side: size(side),
       south: size(south),

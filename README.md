@@ -11,6 +11,7 @@ passam para a esquerda se houver outro token à direita.
 - **O mestre** vê tudo, inclusive monstros, perigos e veículos.
 - Condições de NPCs aliados seguem a opção do PF2e que as mantém em segredo.
 - Para fechar o status fixo, clique de novo no token ou em um espaço vazio do mapa.
+- **Com o módulo Mesa 3D aberto** (0.18.0 ou mais nova), o status acompanha o token também na visão 3D.
 
 ## Opções
 
